@@ -19,12 +19,12 @@ English | [简体中文](./README.zh-CN.md) | [MCP Guide](https://touched-page.g
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://touched-page.github.io/screenshots/en/topic-share-dark.png" />
   <source media="(prefers-color-scheme: light)" srcset="https://touched-page.github.io/screenshots/en/topic-share-light.png" />
-  <img alt="touched.page shareable topic page manageable over MCP" src="https://touched-page.github.io/screenshots/en/topic-share-light.png" />
+  <img alt="touched.page /t/:id Gallery Pill Tier Wall (96px pill lane + compact 88x132px posters) manageable over MCP" src="https://touched-page.github.io/screenshots/en/topic-share-light.png" />
 </picture>
 
 ---
 
-Connect your cross-medium Personal Media Library (games, film/TV, books, audio), 5-tier taste profile, theme lists, and Markdown posts directly to Claude Desktop, Cursor, OpenCode, OpenChamber, Windsurf, or any MCP-compatible AI client.
+Connect your cross-medium Personal Media Library (games, film/TV, books, audio), 5-tier taste profile, Tab 3 personal overlays, shareable `/t/:id` topics, and Markdown posts (with live-hydrated inline `<touched-work-card>` embeds) directly to Claude Desktop, Cursor, OpenCode, OpenChamber, Windsurf, or any MCP-compatible AI client.
 
 Supports **both**:
 - **Zero-install Remote Streamable HTTP** built into `https://touched.page/mcp` and every self-hosted `touched-node` (`/mcp`);
@@ -88,18 +88,18 @@ Point `url` to `https://your-node.example.com/mcp` (or set `TOUCHED_BASE_URL=htt
 
 | Tool | Access | Scope / Auth | Description |
 | --- | --- | --- | --- |
-| `get_taste_profile` | Read | `read:self` / `OWNER_KEY` | Token-efficient taste summary (tier labels, Tier 5/4/1 signature works, category breakdown, public topics). Excludes private & archived works. |
-| `list_my_library` | Read | `read:self` / `OWNER_KEY` | Filter library by `tier` (1..5), `systemList`, `category`, `topicId`, `tag`, or `q` (default excludes `archive` & `private`). |
-| `search_works` | Read | Public / Optional Bearer | Cross-language WorkDB search across titles, aliases, creators, and source keys. |
-| `get_work_reviews` | Read | Public / Optional Bearer | Work metadata + public reviews sorted by `taste`, `latest`, or `top` with optional `tier` filter. |
-| `get_following_feed` | Read | `read:self` / Optional Bearer | Personalized `recommended` or `following` feed items (`all`, `reviews`, `posts`) with white-box reasons. |
-| `list_my_topics` | Read | `read:self` / `OWNER_KEY` | List theme lists (topics) with visibility, item counts, and `/t/:publicId` share URLs. |
+| `get_taste_profile` | Read | `read:self` / `OWNER_KEY` | Token-efficient taste summary (tier labels, Tier 5/4/1 signature works, category breakdown, public topics). Excludes private, archived & unrated (`ready`) works. |
+| `list_my_library` | Read | `read:self` / `OWNER_KEY` | Filter library by `tier` (1..5), `systemList`, `category`, `topicId`, `tag`, or `q` with Tab 3 personal overlays (`customTitle`, `customCategory`, `customSubtype`, `customCreator`, `customReleaseYear`, `customNsfw`). Default excludes `archive` & `private`. |
+| `search_works` | Read | Public / Optional Bearer | Cross-language WorkDB search across titles, aliases, creators, and source keys across `84` verified sources. |
+| `get_work_reviews` | Read | Public / Optional Bearer | Work metadata, community consensus `#tag` pills (`>= 3` taggers), and public reviews (`1..5` rated only; strictly excludes unrated/`ready` entries) sorted by `taste`, `latest`, or `top`. |
+| `get_following_feed` | Read | `read:self` / Optional Bearer | Personalized `recommended` or `following` feed items (`all`, `reviews`, `posts`) with white-box reasons; excludes unrated/`ready` entries. |
+| `list_my_topics` | Read | `read:self` / `OWNER_KEY` | List theme lists (topics) with visibility, item counts, and `/t/:publicId` share URLs (Gallery Pill Tier Wall). |
 | `list_posts` | Read | `read:self` / `OWNER_KEY` | List your posts/essays (including private drafts when authenticated). |
-| `get_post` | Read | Public / `read:self` | Read full Markdown content of a post (or own private draft). |
+| `get_post` | Read | Public / `read:self` | Read full Markdown content of a post (or own private draft) with linked works. |
 | `read_public_node` | Read | None (Public HTTPS) | Fetch and summarize any public `https://.../touched.json` open-protocol node with strict SSRF protection. |
-| `save_work_review` | Write | `mark:write` / `OWNER_KEY` | Rate (`1..5`), review, tag, or update `systemList` / `topicIds` / `visibility` on an existing work. |
+| `save_work_review` | Write | `mark:write` / `OWNER_KEY` | Rate (`1..5`), review, tag (`#tag`), or update `systemList` / `topicIds` / `visibility` on an existing work. |
 | `manage_topic` | Write | `topics:write` / `OWNER_KEY` | Create/update a theme list (`public` / `unlisted` / `private`) and attach, score (`1..5`), annotate, or remove works. |
-| `draft_post` | Write | `articles:write` / `OWNER_KEY` | Create a Markdown post linked to 0–N works. **Always saved as `visibility: "private"` draft.** |
+| `draft_post` | Write | `articles:write` / `OWNER_KEY` | Create a Markdown post (rendering live-hydrated `<touched-work-card>` embeds) linked to 0–N works. **Always saved as `visibility: "private"` draft.** |
 
 ## Privacy & Safety Invariants
 
@@ -122,14 +122,14 @@ pnpm test
 
 | Repository | Role | Docs & Tools |
 | --- | --- | --- |
-| [`touched-page/touched-node`](https://github.com/touched-page/touched-node) | Single-user self-hosted Personal Media Library, blog, federated catalog search, `/t/:id` topics & `/mcp` node (Docker + embedded PGlite / PostgreSQL) | [Self-Hosting](https://touched-page.github.io/guide/self-hosting) · [Architecture](https://touched-page.github.io/guide/architecture) |
-| [`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend) | Zero-DB Vercel personal blog & library template + `<touched-work-card>` Web Component | [Frontend Guide](https://touched-page.github.io/guide/frontend) |
-| [`touched-page/extension`](https://github.com/touched-page/extension) | Chrome / Edge Manifest V3 1-click capture extension (`defaultVisibility: public`) & `v1.2.0` 12-site starter rule pack with safe circular badges | [Extension Guide](https://touched-page.github.io/guide/extension) · [Rule Validator](https://touched-page.github.io/guide/extension#interactive-rule-pack-validator) |
+| [`touched-page/touched-node`](https://github.com/touched-page/touched-node) | Single-user self-hosted Personal Media Library & blog (Reviews + Posts) with bundled MIT `workers/catalog-edge` (URL-paste `/v1/extract` & 10 keyless search providers), `/t/:id` topics, `/mcp` & embedded PGlite / PostgreSQL | [Self-Hosting](https://touched-page.github.io/guide/self-hosting) · [Architecture](https://touched-page.github.io/guide/architecture) |
+| [`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend) | Zero-DB Vercel personal blog (`Me · Posts · Library`) & `<touched-work-card>` Web Component | [Frontend Guide](https://touched-page.github.io/guide/frontend) |
+| [`touched-page/extension`](https://github.com/touched-page/extension) | Optional Chrome / Edge (MV3) companion for Cloudflare/login-walled sites & 1-click capture while browsing (`84` verified sources + `v1.2.0` 12-site / 14-rule starter pack with safe circular badges) | [Extension Guide](https://touched-page.github.io/guide/extension) · [Rule Validator](https://touched-page.github.io/guide/extension#interactive-rule-pack-validator) |
 | [`touched-page/extension-store`](https://github.com/touched-page/extension-store) | Community declarative site-rules registry (`registry.json` + automated ReDoS/badge/schema validator) | [Submit Rule PR](https://touched-page.github.io/guide/extension#submit-a-site-rule-pr) |
-| [`touched-page/touched-android`](https://github.com/touched-page/touched-android) | Lightweight Android thin-shell (`touched`) with `ACTION_SEND` share capture, zero-CORS bridge & native Soft-Nav mobile shell | [Android Shell](https://touched-page.github.io/guide/android) · [Preview APK](https://github.com/touched-page/touched-android/releases/download/v0.1.0-preview.1/touched-android-v0.1.0-preview.1.apk) |
+| [`touched-page/touched-android`](https://github.com/touched-page/touched-android) | Lightweight Android thin-shell (`touched`) complementing Mobile PWA `/share` & `catalog.touched.page` with `ACTION_SEND`, zero-CORS on-device bridge & native Soft-Nav shell | [Android Shell](https://touched-page.github.io/guide/android) · [Preview APK](https://github.com/touched-page/touched-android/releases/download/v0.1.0-preview.1/touched-android-v0.1.0-preview.1.apk) |
 | [`touched-page/mcp`](https://github.com/touched-page/mcp) | Official Model Context Protocol (MCP) server (Remote Streamable HTTP `/mcp` + local `stdio` CLI) with 12 safe tools | [MCP Guide](https://touched-page.github.io/guide/mcp) |
 | [`touched-page/touched-page.github.io`](https://github.com/touched-page/touched-page.github.io) | Official site, founder manifesto, Open-Core architecture, `touched.json v1` playground & badge/rule validator | [Live Docs](https://touched-page.github.io/) · [Playground](https://touched-page.github.io/guide/protocol#interactive-protocol-playground) |
-| [`touched-page/.github`](https://github.com/touched-page/.github) | Organization profile, ecosystem index & community standards | [EN Profile](https://github.com/touched-page) · [简体中文](https://github.com/touched-page/.github/blob/main/profile/README.zh-CN.md) |
+| [`touched-page/.github`](https://github.com/touched-page/.github) | Organization profile, 8-repo ecosystem index & community standards | [EN Profile](https://github.com/touched-page) · [简体中文](https://github.com/touched-page/.github/blob/main/profile/README.zh-CN.md) |
 
 ## License
 
