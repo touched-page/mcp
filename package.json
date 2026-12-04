@@ -1,7 +1,7 @@
 {
   "name": "@touched-page/mcp",
   "version": "0.1.0",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "description": "Official Model Context Protocol (MCP) server for touched.page & touched-node — connect your cross-medium media library to Claude, Cursor, and OpenCode",
   "type": "module",
   "packageManager": "pnpm@10.6.5",
@@ -16,7 +16,8 @@
     "dist",
     "README.md",
     "README.zh-CN.md",
-    "LICENSE"
+    "LICENSE",
+    "NOTICE"
   ],
   "repository": {
     "type": "git",
